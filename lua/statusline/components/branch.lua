@@ -28,6 +28,9 @@ local function fetch_toplevel()
 end
 
 local function fetch_common_dir()
+	if repo ~= "" then
+		return
+	end
 	vim.system({ "git", "rev-parse", "--git-common-dir" }, function(resp)
 		if resp.code ~= 0 then
 			return
@@ -43,8 +46,18 @@ local function fetch_common_dir()
 end
 
 
-fetch_branch()
-fetch_common_dir()
+local function refresh()
+	fetch_branch()
+	fetch_common_dir()
+end
+
+local group = vim.api.nvim_create_augroup("StatuslineGitBranch", { clear = false })
+vim.api.nvim_create_autocmd(
+	{ "FocusGained", "BufEnter", "DirChanged", "ShellCmdPost", "TermLeave", "TermClose" },
+	{ group = group, callback = refresh }
+)
+
+refresh()
 
 return {
 	hl = function() return "StatusLineSuccessInverted" end,

@@ -21,6 +21,12 @@ local function fetch_number()
 	end)
 end
 
+local group = vim.api.nvim_create_augroup("StatuslineGitBranch", { clear = false })
+vim.api.nvim_create_autocmd(
+	{ "FocusGained", "BufEnter", "DirChanged", "ShellCmdPost", "TermLeave", "TermClose" },
+	{ group = group, callback = fetch_number }
+)
+
 fetch_number()
 
 return utils.bubble({
