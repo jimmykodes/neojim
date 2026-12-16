@@ -9,6 +9,8 @@ local isDraft = false
 local function fetch_number()
 	vim.system({ "gh", "pr", "view", "--json", "number,state,reviewDecision,isDraft" }, function(resp)
 		if resp.code ~= 0 then
+			show = false
+			utils.redraw()
 			return
 		end
 		local data = vim.json.decode(resp.stdout)
