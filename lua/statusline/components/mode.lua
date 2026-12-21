@@ -1,4 +1,5 @@
 local icons = require("icons")
+local utils = require "statusline.utils"
 
 local mode_settings = {
 	["n"] = { name = "NORMAL", hl = "Normal" },
@@ -52,7 +53,7 @@ local function icon(name)
 end
 
 
-return {
+return utils.bubble({
 	show = function() return true end,
 	hl = function()
 		local mode = mode_settings[vim.fn.mode()] or {}
@@ -62,4 +63,4 @@ return {
 		local mode = mode_settings[vim.fn.mode()] or {}
 		return icon(mode.name)
 	end
-}
+})

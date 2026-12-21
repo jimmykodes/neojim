@@ -9,7 +9,7 @@ local M = {}
 function M.status()
 	return utils.renderAll({
 		-- left
-		utils.bubble(require('statusline.components.mode')),
+		require('statusline.components.mode'),
 		require('statusline.components.branch'),
 		require('statusline.components.pr'),
 		require('statusline.components.diagnostics'),
@@ -20,10 +20,9 @@ function M.status()
 		lr_sep,
 
 		-- right
-		utils.simple_module(vim.ui.progress_status()),
 		require('statusline.components.languages'),
 		utils.simple_module(vim.bo.filetype),
-		utils.bubble(require('statusline.components.lsp')),
+		require('statusline.components.lsp'),
 	})
 end
 

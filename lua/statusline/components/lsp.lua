@@ -33,4 +33,4 @@ function M.show()
 	return not utils.is_ignored_ft()
 end
 
-return M
+return utils.bubble(M)

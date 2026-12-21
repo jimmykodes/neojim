@@ -1,26 +1,13 @@
-local languages = {
+local Base = require("statusline.components.languages.base")
+
+local languages = setmetatable({
 	python = require('statusline.components.languages.python'),
 	go = require('statusline.components.languages.go'),
-}
+}, { __index = function() return Base end })
+
+
 return {
-	hl = function()
-		local component = languages[vim.bo.filetype] or {}
-		if component.hl ~= nil then
-			return component.hl()
-		end
-	end,
-	show = function()
-		local component = languages[vim.bo.filetype] or {}
-		if component.show == nil then
-			return false
-		end
-		return component.show()
-	end,
-	render = function()
-		local component = languages[vim.bo.filetype] or {}
-		if component == nil then
-			return ""
-		end
-		return component.render()
-	end
+	hl = function() return languages[vim.bo.filetype].hl() end,
+	show = function() return languages[vim.bo.filetype].show() end,
+	render = function() return languages[vim.bo.filetype].render() end,
 }
