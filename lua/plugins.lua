@@ -31,10 +31,13 @@ vim.pack.add({
 	-- MARK: Convenience
 	"https://github.com/numToStr/Comment.nvim",
 	"https://github.com/ggandor/lightspeed.nvim",
-	"https://github.com/jimmykodes/llima.nvim",
 	"https://github.com/jimmykodes/strman.nvim",
 	"https://github.com/jimmykodes/incr.nvim",
 	"https://github.com/jimmykodes/expand.nvim",
+
+	-- MARK: AI
+	"https://github.com/jimmykodes/llima.nvim",
+	"https://github.com/jimmykodes/caudeclode.nvim",
 
 	-- MARK: fzf
 	"https://github.com/ibhagwan/fzf-lua",
