@@ -2,6 +2,10 @@ vim.jumpoptions = "stack" -- use jumplist stack behavior (default: "")
 
 local opt = vim.opt
 
+-- when files are changed externally,
+-- automatically pick up changes
+opt.autoread = true
+
 -- use system clipboard (default: "")
 opt.clipboard = "unnamedplus"
 opt.cursorline = true

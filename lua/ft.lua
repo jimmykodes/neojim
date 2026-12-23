@@ -111,7 +111,7 @@ local function once(opts)
 		local ns_id = vim.api.nvim_create_namespace(opts.lint.name)
 		require('autocmds').define_autocmds({
 			{
-				event = "BufWritePost",
+				event = { "BufWritePost", "BufReadPost" },
 				opts = {
 					pattern = "*." .. opts.ft,
 					group = "UserLint",
